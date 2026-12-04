@@ -1,15 +1,27 @@
 <?php
-// api/index.php — entry point yang diteruskan Vercel ke aplikasi Laravel (Modul 7)
 
-// Filesystem Vercel read-only kecuali /tmp: arahkan cache/log ke sana.
-foreach (['/tmp/views', '/tmp/cache'] as $dir) {
+// Siapkan struktur folder writable di /tmp
+$storageDirs = [
+    '/tmp/storage/app',
+    '/tmp/storage/framework/cache/data',
+    '/tmp/storage/framework/sessions',
+    '/tmp/storage/framework/views',
+    '/tmp/storage/logs',
+];
+
+foreach ($storageDirs as $dir) {
     if (! is_dir($dir)) {
         @mkdir($dir, 0777, true);
     }
 }
-$_ENV['VIEW_COMPILED_PATH'] = $_SERVER['VIEW_COMPILED_PATH'] = '/tmp/views';
-$_ENV['APP_SERVICES_CACHE'] = $_SERVER['APP_SERVICES_CACHE'] = '/tmp/services.php';
-$_ENV['APP_PACKAGES_CACHE'] = $_SERVER['APP_PACKAGES_CACHE'] = '/tmp/packages.php';
-$_ENV['LOG_CHANNEL'] = $_SERVER['LOG_CHANNEL'] = 'stderr';
+
+// Arahkan cache & log aman tanpa bocor ke output HTTP
+$_ENV['VIEW_COMPILED_PATH'] = $_SERVER['VIEW_COMPILED_PATH'] = '/tmp/storage/framework/views';
+$_ENV['APP_SERVICES_CACHE'] = $_SERVER['APP_SERVICES_CACHE'] = '/tmp/storage/framework/services.php';
+$_ENV['APP_PACKAGES_CACHE'] = $_SERVER['APP_PACKAGES_CACHE'] = '/tmp/storage/framework/packages.php';
+$_ENV['APP_CONFIG_CACHE']   = $_SERVER['APP_CONFIG_CACHE']   = '/tmp/storage/framework/config.php';
+$_ENV['APP_ROUTES_CACHE']   = $_SERVER['APP_ROUTES_CACHE']   = '/tmp/storage/framework/routes.php';
+$_ENV['LOG_CHANNEL']        = $_SERVER['LOG_CHANNEL']        = 'errorlog';
+$_ENV['APP_DEBUG']          = $_SERVER['APP_DEBUG']          = 'true';
 
 require __DIR__ . '/../public/index.php';
