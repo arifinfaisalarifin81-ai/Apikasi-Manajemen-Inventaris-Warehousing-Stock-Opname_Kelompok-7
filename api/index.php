@@ -22,6 +22,9 @@ $_ENV['APP_PACKAGES_CACHE'] = $_SERVER['APP_PACKAGES_CACHE'] = '/tmp/storage/fra
 $_ENV['APP_CONFIG_CACHE']   = $_SERVER['APP_CONFIG_CACHE']   = '/tmp/storage/framework/config.php';
 $_ENV['APP_ROUTES_CACHE']   = $_SERVER['APP_ROUTES_CACHE']   = '/tmp/storage/framework/routes.php';
 $_ENV['LOG_CHANNEL']        = $_SERVER['LOG_CHANNEL']        = 'errorlog';
-$_ENV['APP_DEBUG']          = $_SERVER['APP_DEBUG']          = 'true';
+
+// Mencegah Symfony/Laravel memotong prefix "/api" dari URL masuk
+$_SERVER['SCRIPT_FILENAME'] = __DIR__ . '/../public/index.php';
+$_SERVER['SCRIPT_NAME']     = '/index.php';
 
 require __DIR__ . '/../public/index.php';
