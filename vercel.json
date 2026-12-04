@@ -16,8 +16,16 @@
       "dest": "/public/img/$1"
     },
     {
-      "src": "/(.*\\.(?:png|jpg|jpeg|gif|webp|svg|ico))",
+      "src": "/js/(.*)",
+      "dest": "/public/js/$1"
+    },
+    {
+      "src": "/(.*\\.(?:png|jpg|jpeg|gif|webp|svg|ico|css|js))",
       "dest": "/public/$1"
+    },
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/index.php"
     },
     {
       "src": "/(.*)",
